@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:library_management/screen/main_screen.dart';
 import 'package:library_management/screen/splash_screen.dart';
 
 void main() {
@@ -11,11 +10,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-return MaterialApp(
-  debugShowCheckedModeBanner: false,
-  title: "Management Your Library",
-  home: MyHomePage(),
-);
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: "Management Your Library",
+      home: MyHomePage(),
+    );
   }
 
 }
@@ -29,12 +28,12 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
 
- @override
+  @override
   Widget build(BuildContext context) {
 
-   return Scaffold(
-     body: SplashScreen(),
-   );
+    return Scaffold(
+      body: SplashScreen(),
+    );
   }
 
 }
