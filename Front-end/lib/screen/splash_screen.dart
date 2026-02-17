@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'main_screen.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -24,48 +23,71 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SizedBox(
-        width: double.infinity,
-        height: double.infinity,
-        child: Stack(
-          children: [
-            // Background Image
-            Positioned.fill(
-              child: FittedBox(
-                fit: BoxFit.cover,
-                child: Image.asset("assets/bg_image.jpg",
-                  height: MediaQuery.of(context).size.height,
+      body: Stack(
+        children: [
+          // Background Image
+          Positioned.fill(
+            child: Image.asset(
+              "assets/bg_image.jpg",
+              fit: BoxFit.cover,
+            ),
+          ),
+
+          // Gradient Overlay
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    Colors.black.withOpacity(0.6),
+                    Colors.black.withOpacity(0.3),
+                  ],
+                  begin: Alignment.bottomCenter,
+                  end: Alignment.topCenter,
                 ),
               ),
             ),
-            // Overlay Widgets (e.g., logo, text, etc.)
-            Positioned(
-              top: 50,
-              left: 0,
-              right: 0,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  // You can add an image/logo here
-                  // Image.asset('', width: 150), // Add your logo here
-                  const SizedBox(height: 20),
-                  // Add any text widget
-                  const Text(
-                    "Find Your Best",
-                    style: TextStyle(
-                      fontSize: 24,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+          ),
+
+          // Logo & Text & Loader
+          Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const SizedBox(height: 20),
+
+                // App Title
+                const Text(
+                  "Library Management",
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    letterSpacing: 1.2,
                   ),
-                  const SizedBox(height: 20),
-                  // Add a loading indicator (optional)
-                ],
-              ),
+                ),
+                const SizedBox(height: 10),
+
+                // Subtitle
+                const Text(
+                  "Find Your Best Books",
+                  style: TextStyle(
+                    fontSize: 18,
+                    color: Colors.white70,
+                    fontStyle: FontStyle.italic,
+                  ),
+                ),
+                const SizedBox(height: 40),
+
+                // Loading Indicator
+                const CircularProgressIndicator(
+                  color: Colors.cyanAccent,
+                  strokeWidth: 3,
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
